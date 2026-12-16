@@ -5,6 +5,9 @@ What changed in each release of Troye. Installs update to the newest release; se
 
 ## Unreleased
 
+- Go 1.27.5 and golang.org/x/net 0.64.0 (with x/crypto 0.60.0, x/sync 0.25.0, x/sys
+  0.50.0 and x/text 0.44.0), which fix GO-2026-7037, GO-2026-7038, GO-2026-7039,
+  GO-2026-7049, GO-2026-7051 and GO-2026-7052.
 - Reminders to log: at 9 pm when a meal is missing from today, and once a day after 8 hours
   of eating time with nothing logged. They respect fasting days and eating windows, and
   each can be turned off in Me › Notifications.
