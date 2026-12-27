@@ -79,13 +79,15 @@
               ? 'border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300'
               : 'border-zinc-200 dark:border-zinc-800'}"
             aria-pressed={kind === k.id}
-            onclick={() => (kind = k.id)}>{k.label}</button
+            onclick={() => (kind = k.id)}
           >
+            {k.label}
+          </button>
         {/each}
       </fieldset>
 
-      <label
-        >Minutes
+      <label>
+        Minutes
         <input type="number" inputmode="numeric" min="1" max="1440" required bind:value={minutes} />
       </label>
       <div class="flex flex-wrap gap-2">
@@ -93,14 +95,16 @@
           <button
             type="button"
             class="btn-secondary px-3 py-1.5 text-sm {minutes === m ? 'ring-2 ring-brand-500' : ''}"
-            onclick={() => (minutes = m)}>{m} min</button
+            onclick={() => (minutes = m)}
           >
+            {m} min
+          </button>
         {/each}
       </div>
     {/if}
 
-    <label
-      >Calories burned
+    <label>
+      Calories burned
       <input
         type="number"
         inputmode="numeric"
@@ -116,10 +120,10 @@
         What it burns on top of resting, added to the day's budget. Type your watch's number to use
         it instead.
       </p>
-      <label
-        >Note (optional)
-        <input maxlength="100" placeholder="Park loop, spin class…" bind:value={name} /></label
-      >
+      <label>
+        Note (optional)
+        <input maxlength="100" placeholder="Park loop, spin class…" bind:value={name} />
+      </label>
     {/if}
 
     {#if error}<p class="text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>{/if}
@@ -129,16 +133,14 @@
         <button
           type="button"
           class="btn-secondary text-red-600 dark:text-red-400"
-          onclick={() => onremove(editing)}>Remove</button
+          onclick={() => onremove(editing)}
         >
+          Remove
+        </button>
       {/if}
-      <button class="btn-primary" disabled={busy || (tracker ? !own : !minutes)}
-        >{busy
-          ? 'Saving…'
-          : editing
-            ? 'Save'
-            : `Add ${(own ?? estimate).toLocaleString()} kcal`}</button
-      >
+      <button class="btn-primary" disabled={busy || (tracker ? !own : !minutes)}>
+        {busy ? 'Saving…' : editing ? 'Save' : `Add ${(own ?? estimate).toLocaleString()} kcal`}
+      </button>
     </div>
   </form>
 </Sheet>

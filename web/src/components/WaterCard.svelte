@@ -40,12 +40,16 @@
       class="btn-secondary size-11 rounded-full p-0 text-xl"
       aria-label="One glass less"
       disabled={extras.ml <= 0}
-      onclick={() => change(-1)}>−</button
+      onclick={() => change(-1)}
     >
+      −
+    </button>
     <button
       class="btn-primary size-11 rounded-full p-0 text-xl"
       aria-label="Add a glass of {GLASS_ML} ml"
-      onclick={() => change(1)}>+</button
+      onclick={() => change(1)}
     >
+      +
+    </button>
   </div>
 </section>

@@ -99,8 +99,10 @@
         Added to {#if parent && onedit}<button
             type="button"
             class="font-medium text-brand-600 underline-offset-2 hover:underline dark:text-brand-400"
-            onclick={() => onedit(parent)}>{parent.name}</button
-          >{:else if parent}{parent.name}{:else}another entry{/if}
+            onclick={() => onedit(parent)}
+          >
+            {parent.name}
+          </button>{:else if parent}{parent.name}{:else}another entry{/if}
       </p>
     {:else}
       <div class="flex gap-1 overflow-x-auto" role="radiogroup" aria-label="Meal">
@@ -111,8 +113,10 @@
             class:chosen={meal === m.id}
             role="radio"
             aria-checked={meal === m.id}
-            onclick={() => (meal = m.id)}>{m.label}</button
+            onclick={() => (meal = m.id)}
           >
+            {m.label}
+          </button>
         {/each}
       </div>
     {/if}
@@ -175,8 +179,8 @@
                   <span class="min-w-0 truncate">
                     {a.name}
                     {#if entryAmount(a)}<span class="text-sm text-zinc-500 dark:text-zinc-400">
-                        · {entryAmount(a)}</span
-                      >{/if}
+                        · {entryAmount(a)}
+                      </span>{/if}
                   </span>
                   <span class="shrink-0 text-sm tabular-nums">{Math.round(a.kcal)} kcal</span>
                 </button>
@@ -186,14 +190,17 @@
         {/if}
         <div class="mt-2 flex flex-wrap gap-2">
           {#each ideas as idea (idea)}
-            <button type="button" class="chip" onclick={() => onaddon(entry, idea)}>+ {idea}</button
-            >
+            <button type="button" class="chip" onclick={() => onaddon(entry, idea)}>
+              + {idea}
+            </button>
           {/each}
           <button
             type="button"
             class="chip font-medium text-brand-600 dark:text-brand-400"
-            onclick={() => onaddon(entry, '')}>+ Something else</button
+            onclick={() => onaddon(entry, '')}
           >
+            + Something else
+          </button>
         </div>
       </section>
     {/if}
@@ -204,8 +211,10 @@
       <button
         type="button"
         class="btn-secondary text-red-600 dark:text-red-400"
-        onclick={() => onremove(entry)}>Remove</button
+        onclick={() => onremove(entry)}
       >
+        Remove
+      </button>
       <button class="btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
     </div>
   </form>

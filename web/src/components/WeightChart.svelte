@@ -106,8 +106,10 @@
         y={y(t)}
         dy="0.32em"
         text-anchor="end"
-        class="fill-zinc-500 text-[11px] tabular-nums dark:fill-zinc-400">{t}</text
+        class="fill-zinc-500 text-[11px] tabular-nums dark:fill-zinc-400"
       >
+        {t}
+      </text>
     {/each}
     {#each xLabels as d, i (d + i)}
       <text
@@ -120,8 +122,10 @@
             : i === 2
               ? 'end'
               : 'middle'}
-        class="fill-zinc-500 text-[11px] dark:fill-zinc-400">{shortDate(d, today)}</text
+        class="fill-zinc-500 text-[11px] dark:fill-zinc-400"
       >
+        {shortDate(d, today)}
+      </text>
     {/each}
 
     {#if goalShown}
@@ -138,8 +142,9 @@
         y={y(show(goal!)) - 5}
         text-anchor="end"
         class="fill-zinc-500 text-[11px] font-medium dark:fill-zinc-400"
-        >Goal {fmt(show(goal!))}</text
       >
+        Goal {fmt(show(goal!))}
+      </text>
     {/if}
 
     {#each points as p (p.date)}

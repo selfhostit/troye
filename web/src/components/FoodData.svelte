@@ -78,9 +78,11 @@
                 class="text-brand-600 underline dark:text-brand-400"
                 href={info.download ?? info.link}
                 target="_blank"
-                rel="noreferrer">RIVM website</a
-              > after accepting their terms, then choose the CSV or Excel file here.{:else}Ask the
-              owner to import it.{/if}
+                rel="noreferrer"
+              >
+                RIVM website
+              </a> after accepting their terms, then choose the CSV or Excel file here.{:else}Ask
+              the owner to import it.{/if}
           </p>
         {/if}
 
@@ -111,9 +113,9 @@
         {/if}
 
         <p class="mt-3 text-xs text-zinc-500">
-          Source: <a class="underline" href={info.link} target="_blank" rel="noreferrer"
-            >{info.credit}</a
-          >
+          Source: <a class="underline" href={info.link} target="_blank" rel="noreferrer">
+            {info.credit}
+          </a>
         </p>
       </section>
     {/each}

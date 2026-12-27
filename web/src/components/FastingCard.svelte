@@ -23,9 +23,9 @@
   <section class="card">
     <div class="flex items-baseline justify-between gap-3">
       <h2 class="font-semibold">{fast.eating ? 'Eating window' : 'Fasting'}</h2>
-      <span class="text-sm text-zinc-500 dark:text-zinc-400"
-        >{fastings.find((f) => f.id === fasting)?.label}</span
-      >
+      <span class="text-sm text-zinc-500 dark:text-zinc-400">
+        {fastings.find((f) => f.id === fasting)?.label}
+      </span>
     </div>
     <p class="mt-1 text-2xl font-bold tracking-tight tabular-nums">
       {formatDuration(fast.until.getTime() - now.getTime())}

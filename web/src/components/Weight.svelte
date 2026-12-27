@@ -138,8 +138,10 @@
         </p>
         <button
           class="mt-2 text-sm font-semibold text-brand-600 dark:text-brand-400"
-          onclick={() => profile.redo()}>Set a new goal</button
+          onclick={() => profile.redo()}
         >
+          Set a new goal
+        </button>
       </div>
     </section>
   {/if}
@@ -190,8 +192,10 @@
         class:chosen={range === r.id}
         role="radio"
         aria-checked={range === r.id}
-        onclick={() => (range = r.id)}>{r.label}</button
+        onclick={() => (range = r.id)}
       >
+        {r.label}
+      </button>
     {/each}
   </div>
 
@@ -199,17 +203,17 @@
     {#if shown.length}
       <WeightChart points={shown} goal={hasGoal ? plan.goal_weight_kg : null} {units} {today} />
       <div class="mt-2 flex gap-4 px-2 text-xs text-zinc-500 dark:text-zinc-400">
-        <span class="flex items-center gap-1.5"
-          ><span class="inline-block size-2 rounded-full bg-zinc-300 dark:bg-zinc-600"
-          ></span>Weigh-ins</span
-        >
-        <span class="flex items-center gap-1.5"
-          ><span class="inline-block h-0.5 w-3 rounded bg-orange-500"></span>Trend</span
-        >
+        <span class="flex items-center gap-1.5">
+          <span class="inline-block size-2 rounded-full bg-zinc-300 dark:bg-zinc-600"
+          ></span>Weigh-ins
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="inline-block h-0.5 w-3 rounded bg-orange-500"></span>Trend
+        </span>
         {#if hasGoal}
-          <span class="flex items-center gap-1.5"
-            ><span class="inline-block w-3 border-t border-dashed border-zinc-400"></span>Goal</span
-          >
+          <span class="flex items-center gap-1.5">
+            <span class="inline-block w-3 border-t border-dashed border-zinc-400"></span>Goal
+          </span>
         {/if}
       </div>
     {:else}
@@ -222,34 +226,34 @@
   <section class="card grid gap-3 text-sm">
     <div class="flex justify-between gap-4">
       <span class="text-zinc-500 dark:text-zinc-400">Last 4 weeks</span>
-      <span class="text-right font-medium"
-        >{rate === null ? 'Weigh in a few times a week to see your pace' : rateText(rate)}</span
-      >
+      <span class="text-right font-medium">
+        {rate === null ? 'Weigh in a few times a week to see your pace' : rateText(rate)}
+      </span>
     </div>
     {#if hasGoal && !reached}
       {#if rate !== null}
         <div class="flex justify-between gap-4">
           <span class="text-zinc-500 dark:text-zinc-400">At this pace</span>
-          <span class="text-right font-medium"
-            >{eta ? `Goal around ${shortDate(eta, today)}` : 'Not heading to your goal yet'}</span
-          >
+          <span class="text-right font-medium">
+            {eta ? `Goal around ${shortDate(eta, today)}` : 'Not heading to your goal yet'}
+          </span>
         </div>
       {/if}
       {#if plan.goal_date}
         <div class="flex justify-between gap-4">
           <span class="text-zinc-500 dark:text-zinc-400">Your plan</span>
-          <span class="text-right font-medium"
-            >{formatPace(plan.pace_kg, units)}, goal by {shortDate(plan.goal_date, today)}</span
-          >
+          <span class="text-right font-medium">
+            {formatPace(plan.pace_kg, units)}, goal by {shortDate(plan.goal_date, today)}
+          </span>
         </div>
       {/if}
     {/if}
     {#if bmi}
       <div class="flex justify-between gap-4">
         <span class="text-zinc-500 dark:text-zinc-400">BMI {bmi}</span>
-        <span class="text-right font-medium"
-          >Healthy range {formatWeight(healthy[0], units)}–{formatWeight(healthy[1], units)}</span
-        >
+        <span class="text-right font-medium">
+          Healthy range {formatWeight(healthy[0], units)}–{formatWeight(healthy[1], units)}
+        </span>
       </div>
     {/if}
   </section>
@@ -265,15 +269,15 @@
           >
             <span class="min-w-0">
               <span class="block">{shortDate(w.date, today)}</span>
-              {#if w.note}<span class="block truncate text-sm text-zinc-500 dark:text-zinc-400"
-                  >{w.note}</span
-                >{/if}
+              {#if w.note}<span class="block truncate text-sm text-zinc-500 dark:text-zinc-400">
+                  {w.note}
+                </span>{/if}
             </span>
             <span class="shrink-0 text-right tabular-nums">
               <span class="block font-medium">{formatWeight(w.weight_kg, units)}</span>
-              {#if change !== null}<span class="block text-xs text-zinc-500 dark:text-zinc-400"
-                  >{formatChange(change, units)}</span
-                >{/if}
+              {#if change !== null}<span class="block text-xs text-zinc-500 dark:text-zinc-400">
+                  {formatChange(change, units)}
+                </span>{/if}
             </span>
           </button>
         </li>
@@ -282,8 +286,10 @@
     {#if history.length > 10 && !allShown}
       <button
         class="w-full rounded-b-2xl border-t border-zinc-100 px-5 py-3 text-left text-sm font-semibold text-brand-600 hover:bg-zinc-50 dark:border-zinc-800 dark:text-brand-400 dark:hover:bg-zinc-800/50"
-        onclick={() => (allShown = true)}>Show all {history.length}</button
+        onclick={() => (allShown = true)}
       >
+        Show all {history.length}
+      </button>
     {/if}
   </section>
 {/if}
@@ -294,9 +300,9 @@
     role="status"
   >
     <span class="truncate">{undo.label}</span>
-    <button class="font-semibold text-orange-300 dark:text-orange-700" onclick={runUndo}
-      >Undo</button
-    >
+    <button class="font-semibold text-orange-300 dark:text-orange-700" onclick={runUndo}>
+      Undo
+    </button>
   </div>
 {/if}
 

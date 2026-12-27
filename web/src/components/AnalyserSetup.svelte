@@ -55,20 +55,24 @@
             class="text-brand-600 underline dark:text-brand-400"
             href="https://ollama.com/download"
             target="_blank"
-            rel="noreferrer">Ollama</a
+            rel="noreferrer"
           >
+            Ollama
+          </a>
           and download the model:
-          <code class="mt-1 block rounded-lg bg-zinc-100 px-3 py-2 dark:bg-zinc-800"
-            >ollama pull qwen2.5vl:7b</code
-          >
+          <code class="mt-1 block rounded-lg bg-zinc-100 px-3 py-2 dark:bg-zinc-800">
+            ollama pull qwen2.5vl:7b
+          </code>
         </li>
         <li>
           In the <a
             class="text-brand-600 underline dark:text-brand-400"
             href="/_/"
             target="_blank"
-            rel="noreferrer">admin page</a
-          >, open <b>workers</b> and add a record named <code>analyser</code> with a password.
+            rel="noreferrer"
+          >
+            admin page
+          </a>, open <b>workers</b> and add a record named <code>analyser</code> with a password.
         </li>
         <li>
           Make sure the PC can open this address: <code class="break-all">{location.origin}</code>.

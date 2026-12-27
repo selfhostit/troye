@@ -133,9 +133,9 @@
     aria-label="Previous day"
     onclick={() => diary.show(addDays(diary.day, -1))}
   >
-    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"
-      ><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" /></svg
-    >
+    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
   </button>
   <h1 class="text-xl font-bold tracking-tight">{dayLabel(diary.day, today)}</h1>
   <button
@@ -144,9 +144,9 @@
     disabled={diary.day >= today}
     onclick={() => diary.show(addDays(diary.day, 1))}
   >
-    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"
-      ><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" /></svg
-    >
+    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
   </button>
 </header>
 
@@ -162,32 +162,32 @@
 <section class="card">
   <Ring totals={diary.totals} {budget} />
   <div class="mt-2 flex justify-center gap-6 text-sm text-zinc-500 dark:text-zinc-400">
-    <span
-      ><b class="text-zinc-900 tabular-nums dark:text-zinc-100"
-        >{Math.round(diary.totals.kcal).toLocaleString()}</b
-      > eaten</span
-    >
-    <span
-      ><b class="text-zinc-900 tabular-nums dark:text-zinc-100">{budget.toLocaleString()}</b> budget</span
-    >
+    <span>
+      <b class="text-zinc-900 tabular-nums dark:text-zinc-100">
+        {Math.round(diary.totals.kcal).toLocaleString()}
+      </b> eaten
+    </span>
+    <span>
+      <b class="text-zinc-900 tabular-nums dark:text-zinc-100">{budget.toLocaleString()}</b> budget
+    </span>
     {#if extras.burned}
-      <span
-        ><b class="text-zinc-900 tabular-nums dark:text-zinc-100"
-          >{extras.burned.toLocaleString()}</b
-        > exercise</span
-      >
+      <span>
+        <b class="text-zinc-900 tabular-nums dark:text-zinc-100">
+          {extras.burned.toLocaleString()}
+        </b> exercise
+      </span>
     {/if}
   </div>
   <div class="mt-5 grid grid-cols-3 gap-3 text-sm">
     {#each macros as m (m.label)}
       <div>
-        <span class="flex items-center gap-1.5 font-medium"
-          ><span class="size-2.5 rounded-full {macroColors[m.key].bg}" aria-hidden="true"
-          ></span>{m.label}</span
-        >
-        <span class="block text-xs text-zinc-500 tabular-nums dark:text-zinc-400"
-          >{Math.round(m.eaten)} / {m.target} g</span
-        >
+        <span class="flex items-center gap-1.5 font-medium">
+          <span class="size-2.5 rounded-full {macroColors[m.key].bg}" aria-hidden="true"
+          ></span>{m.label}
+        </span>
+        <span class="block text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+          {Math.round(m.eaten)} / {m.target} g
+        </span>
         <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-orange-100 dark:bg-zinc-800">
           <div
             class="h-full rounded-full transition-all {m.eaten > m.target
@@ -227,9 +227,9 @@
             >
               <span class="min-w-0">
                 <span class="block truncate">{e.name}</span>
-                {#if entryAmount(e)}<span class="text-sm text-zinc-500 dark:text-zinc-400"
-                    >{entryAmount(e)}</span
-                  >{/if}
+                {#if entryAmount(e)}<span class="text-sm text-zinc-500 dark:text-zinc-400">
+                    {entryAmount(e)}
+                  </span>{/if}
               </span>
               <span class="shrink-0 text-sm tabular-nums">{Math.round(e.kcal)}</span>
             </button>
@@ -261,8 +261,10 @@
     <MealPhotos list={photos.logged.filter((p) => p.meal === m.id)} title={m.label} />
     <button
       class="w-full rounded-b-2xl px-5 py-3 text-left text-sm font-semibold text-brand-600 hover:bg-zinc-50 dark:text-brand-400 dark:hover:bg-zinc-800/50"
-      onclick={() => (adding = { meal: m.id })}>+ Add food</button
+      onclick={() => (adding = { meal: m.id })}
     >
+      + Add food
+    </button>
   </section>
 {/each}
 
@@ -283,9 +285,9 @@
           >
             <span class="min-w-0">
               <span class="block truncate">{kindLabel(x.kind)}</span>
-              <span class="block truncate text-sm text-zinc-500 dark:text-zinc-400"
-                >{[x.minutes ? `${x.minutes} min` : '', x.name].filter(Boolean).join(' · ')}</span
-              >
+              <span class="block truncate text-sm text-zinc-500 dark:text-zinc-400">
+                {[x.minutes ? `${x.minutes} min` : '', x.name].filter(Boolean).join(' · ')}
+              </span>
             </span>
             <span class="shrink-0 text-sm tabular-nums">{x.kcal}</span>
           </button>
@@ -295,8 +297,10 @@
   {/if}
   <button
     class="w-full rounded-b-2xl px-5 py-3 text-left text-sm font-semibold text-brand-600 hover:bg-zinc-50 dark:text-brand-400 dark:hover:bg-zinc-800/50"
-    onclick={() => (exercising = 'new')}>+ Add exercise</button
+    onclick={() => (exercising = 'new')}
   >
+    + Add exercise
+  </button>
 </section>
 
 <WaterCard onerror={(m) => (diary.error = m)} />
@@ -309,9 +313,9 @@
     role="status"
   >
     <span class="truncate">{undo.label}</span>
-    <button class="font-semibold text-orange-300 dark:text-orange-700" onclick={runUndo}
-      >Undo</button
-    >
+    <button class="font-semibold text-orange-300 dark:text-orange-700" onclick={runUndo}>
+      Undo
+    </button>
   </div>
 {/if}
 

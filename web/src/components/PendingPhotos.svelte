@@ -38,8 +38,9 @@
                 : p.status === 'failed'
                   ? 'text-rose-600 dark:text-rose-400'
                   : 'text-zinc-500 dark:text-zinc-400'}"
-              >{statusText(p, photos.analyser.online)}</span
             >
+              {statusText(p, photos.analyser.online)}
+            </span>
           </span>
           {#if p.status === 'analysing'}
             <span
@@ -47,9 +48,9 @@
               aria-hidden="true"
             ></span>
           {:else if p.status === 'ready'}
-            <span class="shrink-0 text-sm font-semibold text-brand-600 dark:text-brand-400"
-              >Check</span
-            >
+            <span class="shrink-0 text-sm font-semibold text-brand-600 dark:text-brand-400">
+              Check
+            </span>
           {/if}
         </button>
       </li>

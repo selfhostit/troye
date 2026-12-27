@@ -114,9 +114,9 @@
               disabled={items.length === 1}
               onclick={() => (items = items.filter((_, j) => j !== i))}
             >
-              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor"
-                ><path d="M6 6l12 12M18 6L6 18" stroke-width="2" stroke-linecap="round" /></svg
-              >
+              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor">
+                <path d="M6 6l12 12M18 6L6 18" stroke-width="2" stroke-linecap="round" />
+              </svg>
             </button>
           {:else}
             <input
@@ -134,9 +134,9 @@
           >
             <span class="min-w-0">
               <span class="block truncate font-medium">{label(c.food)}</span>
-              <span class="text-sm text-zinc-500 dark:text-zinc-400"
-                >{entryAmount({ amount: c.amount, grams: c.grams })}</span
-              >
+              <span class="text-sm text-zinc-500 dark:text-zinc-400">
+                {entryAmount({ amount: c.amount, grams: c.grams })}
+              </span>
             </span>
             <span class="shrink-0 text-sm tabular-nums">
               {f ? amountOf(f, c.grams).kcal : ''}
@@ -152,14 +152,18 @@
                   class:chosen={j === it.pick}
                   role="radio"
                   aria-checked={j === it.pick}
-                  onclick={() => set(i, { pick: j })}>{label(k.food)}</button
+                  onclick={() => set(i, { pick: j })}
                 >
+                  {label(k.food)}
+                </button>
               {/each}
             {/if}
             <button
               class="chip px-2.5 py-1 text-sm text-brand-600 dark:text-brand-400"
-              onclick={() => onkind(i)}>{it.choices.length > 1 ? '+ other' : 'Swap'}</button
+              onclick={() => onkind(i)}
             >
+              {it.choices.length > 1 ? '+ other' : 'Swap'}
+            </button>
           </div>
         {/if}
       </li>
@@ -169,16 +173,16 @@
   <button class="btn-secondary" onclick={onfood}>+ Put another food in</button>
 
   {#if editing}
-    <button class="btn-primary mt-auto" disabled={busy} onclick={save}
-      >{busy ? 'Saving…' : 'Save changes'}</button
-    >
-    <button class="btn-secondary text-red-600 dark:text-red-400" disabled={busy} onclick={remove}
-      >Delete favorite</button
-    >
+    <button class="btn-primary mt-auto" disabled={busy} onclick={save}>
+      {busy ? 'Saving…' : 'Save changes'}
+    </button>
+    <button class="btn-secondary text-red-600 dark:text-red-400" disabled={busy} onclick={remove}>
+      Delete favorite
+    </button>
   {:else}
-    <button class="mx-auto text-sm text-zinc-500 underline" onclick={() => (editing = true)}
-      >Rename or take foods out</button
-    >
+    <button class="mx-auto text-sm text-zinc-500 underline" onclick={() => (editing = true)}>
+      Rename or take foods out
+    </button>
     <button class="btn-primary mt-auto" disabled={busy || !left} onclick={log}>
       {busy ? 'Adding…' : `Add to ${mealLabel} · ${kcal} kcal`}
     </button>

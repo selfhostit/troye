@@ -70,8 +70,10 @@
         type="button"
         class="btn-secondary size-12 rounded-full p-0 text-xl"
         aria-label="Less"
-        onclick={() => step(-0.1)}>−</button
+        onclick={() => step(-0.1)}
       >
+        −
+      </button>
       <label class="shrink-0 flex-row items-baseline gap-1">
         <span class="sr-only">Weight in {unit}</span>
         <input
@@ -90,8 +92,10 @@
         type="button"
         class="btn-secondary size-12 rounded-full p-0 text-xl"
         aria-label="More"
-        onclick={() => step(0.1)}>+</button
+        onclick={() => step(0.1)}
       >
+        +
+      </button>
     </div>
 
     <label>Day <input type="date" max={today} required bind:value={date} /></label>
@@ -100,10 +104,10 @@
         This replaces the weight you logged that day.
       </p>
     {/if}
-    <label
-      >Note (optional)
-      <input maxlength="200" placeholder="After a run, new scale…" bind:value={note} /></label
-    >
+    <label>
+      Note (optional)
+      <input maxlength="200" placeholder="After a run, new scale…" bind:value={note} />
+    </label>
     <p class="text-sm text-zinc-500 dark:text-zinc-400">
       Weigh yourself at the same time each day, ideally in the morning before breakfast. The trend
       line smooths out the daily ups and downs.
@@ -116,8 +120,10 @@
         <button
           type="button"
           class="btn-secondary text-red-600 dark:text-red-400"
-          onclick={() => onremove(editing)}>Remove</button
+          onclick={() => onremove(editing)}
         >
+          Remove
+        </button>
       {/if}
       <button class="btn-primary" disabled={busy || !value}>{busy ? 'Saving…' : 'Save'}</button>
     </div>
