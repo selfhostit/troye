@@ -229,8 +229,10 @@
           class:chosen={meal === m.id}
           role="radio"
           aria-checked={meal === m.id}
-          onclick={() => (meal = m.id)}>{m.label}</button
+          onclick={() => (meal = m.id)}
         >
+          {m.label}
+        </button>
       {/each}
     </div>
   {/if}

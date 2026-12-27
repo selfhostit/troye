@@ -80,8 +80,10 @@
         class:chosen={nutrient === n.id}
         role="radio"
         aria-checked={nutrient === n.id}
-        onclick={() => (nutrient = n.id)}>{n.label}</button
+        onclick={() => (nutrient = n.id)}
       >
+        {n.label}
+      </button>
     {/each}
   </div>
 
@@ -92,32 +94,33 @@
         class:chosen={range === r.id}
         role="radio"
         aria-checked={range === r.id}
-        onclick={() => (range = r.id)}>{r.label}</button
+        onclick={() => (range = r.id)}
       >
+        {r.label}
+      </button>
     {/each}
   </div>
 
   <section class="card px-3 pb-3">
     <NutrientChart {report} {nutrient} />
     <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 px-2 text-xs text-zinc-500 dark:text-zinc-400">
-      <span class="flex items-center gap-1.5"
-        ><span class="inline-block size-2 rounded-sm bg-zinc-300 dark:bg-zinc-600"
-        ></span>Logged</span
-      >
-      <span class="flex items-center gap-1.5"
-        ><span
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block size-2 rounded-sm bg-zinc-300 dark:bg-zinc-600"></span>Logged
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span
           class="inline-block size-2 rounded-sm border border-dashed border-zinc-400 dark:border-zinc-500"
-        ></span>Estimated</span
-      >
-      <span class="flex items-center gap-1.5"
-        ><span class="inline-block h-0.5 w-3 rounded bg-orange-500"></span>7-day average</span
-      >
-      <span class="flex items-center gap-1.5"
-        ><span class="inline-block w-3 border-t border-dashed border-zinc-400"></span>{nutrient ===
+        ></span>Estimated
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block h-0.5 w-3 rounded bg-orange-500"></span>7-day average
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block w-3 border-t border-dashed border-zinc-400"></span>{nutrient ===
         'kcal'
           ? 'Budget'
-          : 'Target'}</span
-      >
+          : 'Target'}
+      </span>
     </div>
   </section>
 
@@ -133,9 +136,9 @@
           <span class="text-right font-medium tabular-nums">
             {amount(n.id, week!.average[n.id])}
             {#if goalOf(n.id)}
-              <span class="font-normal text-zinc-500 dark:text-zinc-400"
-                >/ {amount(n.id, goalOf(n.id))}</span
-              >
+              <span class="font-normal text-zinc-500 dark:text-zinc-400">
+                / {amount(n.id, goalOf(n.id))}
+              </span>
             {/if}
           </span>
         </div>

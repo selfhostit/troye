@@ -210,9 +210,9 @@
       disabled={index === 0}
       onclick={back}
     >
-      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"
-        ><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" /></svg
-      >
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
     </button>
     <div
       class="h-2 flex-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
@@ -285,8 +285,11 @@
             class="chip"
             class:chosen={a.motivations.includes(m.id)}
             aria-pressed={a.motivations.includes(m.id)}
-            onclick={() => toggle(m.id)}><span aria-hidden="true">{m.emoji}</span> {m.label}</button
+            onclick={() => toggle(m.id)}
           >
+            <span aria-hidden="true">{m.emoji}</span>
+            {m.label}
+          </button>
         {/each}
       </div>
       <label class="mt-3">
@@ -307,11 +310,13 @@
           <button
             class="choice"
             class:chosen={a.sex === 'female'}
-            onclick={() => (a.sex = 'female')}>Female</button
+            onclick={() => (a.sex = 'female')}
           >
-          <button class="choice" class:chosen={a.sex === 'male'} onclick={() => (a.sex = 'male')}
-            >Male</button
-          >
+            Female
+          </button>
+          <button class="choice" class:chosen={a.sex === 'male'} onclick={() => (a.sex = 'male')}>
+            Male
+          </button>
         </div>
       </fieldset>
       <label>
@@ -323,13 +328,17 @@
         <button
           class="choice py-2"
           class:chosen={a.units === 'metric'}
-          onclick={() => setUnits('metric')}>kg, cm</button
+          onclick={() => setUnits('metric')}
         >
+          kg, cm
+        </button>
         <button
           class="choice py-2"
           class:chosen={a.units === 'imperial'}
-          onclick={() => setUnits('imperial')}>lb, ft</button
+          onclick={() => setUnits('imperial')}
         >
+          lb, ft
+        </button>
       </div>
       {#if a.units === 'metric'}
         <label>
@@ -338,24 +347,12 @@
         </label>
       {:else}
         <div class="grid grid-cols-2 gap-2">
-          <label
-            >Height (ft) <input
-              type="number"
-              inputmode="numeric"
-              min="3"
-              max="8"
-              bind:value={ft}
-            /></label
-          >
-          <label
-            >(in) <input
-              type="number"
-              inputmode="numeric"
-              min="0"
-              max="11"
-              bind:value={inch}
-            /></label
-          >
+          <label>
+            Height (ft) <input type="number" inputmode="numeric" min="3" max="8" bind:value={ft} />
+          </label>
+          <label>
+            (in) <input type="number" inputmode="numeric" min="0" max="11" bind:value={inch} />
+          </label>
         </div>
       {/if}
       <label>
@@ -379,9 +376,9 @@
         {#each paces as p (p)}
           <button class="choice" class:chosen={a.pace_kg === p} onclick={() => (a.pace_kg = p)}>
             <span class="font-semibold">{formatPace(p, a.units)}</span>
-            {#if canGoOn}<span class="text-sm text-zinc-500 dark:text-zinc-400"
-                >about {roughDate(p)}</span
-              >{/if}
+            {#if canGoOn}<span class="text-sm text-zinc-500 dark:text-zinc-400">
+                about {roughDate(p)}
+              </span>{/if}
           </button>
         {/each}
       </div>
@@ -426,8 +423,10 @@
                 class="chip px-0 py-1.5"
                 class:chosen={!a.fasting_days.length || a.fasting_days.includes(d.id)}
                 aria-pressed={!a.fasting_days.length || a.fasting_days.includes(d.id)}
-                onclick={() => toggleDay(d.id)}>{d.label}</button
+                onclick={() => toggleDay(d.id)}
               >
+                {d.label}
+              </button>
             {/each}
           </div>
           <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">

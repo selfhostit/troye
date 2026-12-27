@@ -92,8 +92,10 @@
         y={y(t)}
         dy="0.32em"
         text-anchor="end"
-        class="fill-zinc-500 text-[11px] tabular-nums dark:fill-zinc-400">{t.toLocaleString()}</text
+        class="fill-zinc-500 text-[11px] tabular-nums dark:fill-zinc-400"
       >
+        {t.toLocaleString()}
+      </text>
     {/each}
     {#each xLabels as i, n (i)}
       <text
@@ -107,8 +109,9 @@
               ? 'end'
               : 'middle'}
         class="fill-zinc-500 text-[11px] dark:fill-zinc-400"
-        >{shortDate(days[i].date, report.today)}</text
       >
+        {shortDate(days[i].date, report.today)}
+      </text>
     {/each}
 
     {#each days as d, i (d.date)}
@@ -182,9 +185,9 @@
         <span class="block text-zinc-500 dark:text-zinc-400">{statusText[pick.status]}</span>
       {/if}
       {#if b.estimated > 0}
-        <span class="block text-zinc-500 dark:text-zinc-400"
-          >likely {amount(nutrient, b.logged + b.estimated)}</span
-        >
+        <span class="block text-zinc-500 dark:text-zinc-400">
+          likely {amount(nutrient, b.logged + b.estimated)}
+        </span>
       {/if}
       {#if rolling[picked] !== null}
         <span class="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
@@ -192,9 +195,9 @@
           7 days {amount(nutrient, rolling[picked]!)}
         </span>
       {/if}
-      <span class="block text-zinc-500 dark:text-zinc-400"
-        >{shortDate(pick.date, report.today)}</span
-      >
+      <span class="block text-zinc-500 dark:text-zinc-400">
+        {shortDate(pick.date, report.today)}
+      </span>
     </div>
   {/if}
 </div>

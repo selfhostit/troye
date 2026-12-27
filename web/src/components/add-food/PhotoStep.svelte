@@ -100,10 +100,10 @@
       <button class="btn-primary" onclick={() => onreview(live)}>Check it now</button>
     {:else}
       <AnalyserCard always />
-      <label
-        >Anything it can't see? (optional)
-        <input maxlength="200" placeholder="Cooked in butter, no sauce" bind:value={note} /></label
-      >
+      <label>
+        Anything it can't see? (optional)
+        <input maxlength="200" placeholder="Cooked in butter, no sauce" bind:value={note} />
+      </label>
     {/if}
     <button class="btn-secondary mt-auto" disabled={busy} onclick={done}>Done</button>
   {:else if busy}

@@ -95,9 +95,9 @@
             class="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
             onclick={() => (reviewing = p)}
           >
-            <span class="size-12 shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800"
-              >{@render thumb(p)}</span
-            >
+            <span class="size-12 shrink-0 overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
+              {@render thumb(p)}
+            </span>
             <span class="min-w-0 flex-1">
               <span class="block">{label(p)} · {dayLabel(p.date, today)}</span>
               <span
@@ -106,8 +106,9 @@
                   : p.status === 'failed'
                     ? 'text-rose-600 dark:text-rose-400'
                     : 'text-zinc-500 dark:text-zinc-400'}"
-                >{statusText(p, photos.analyser.online)}</span
               >
+                {statusText(p, photos.analyser.online)}
+              </span>
             </span>
           </button>
         </li>
@@ -131,8 +132,9 @@
           {@render thumb(p)}
           <span
             class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 px-2 pt-4 pb-1 text-left text-xs font-medium text-white"
-            >{label(p)}</span
           >
+            {label(p)}
+          </span>
         </button>
       {/each}
     </div>
@@ -152,8 +154,9 @@
     class="btn-secondary"
     disabled={loading}
     onclick={() => load(Math.ceil(logged.length / perPage) + 1, true)}
-    >{loading ? 'Loading…' : 'Show older photos'}</button
   >
+    {loading ? 'Loading…' : 'Show older photos'}
+  </button>
 {/if}
 
 {#if reviewing}

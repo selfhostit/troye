@@ -84,8 +84,10 @@
       <button
         class="choice py-2"
         class:chosen={(plan.food_language || 'en') === l.id}
-        onclick={() => profile.setFoodLanguage(l.id)}>{l.label}</button
+        onclick={() => profile.setFoodLanguage(l.id)}
       >
+        {l.label}
+      </button>
     {/each}
   </div>
   <p class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">

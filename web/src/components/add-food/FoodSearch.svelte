@@ -96,9 +96,9 @@
         <span class="block text-sm text-zinc-700 dark:text-zinc-200">
           {Math.round((f.kcal * usual.grams) / 100)} kcal
         </span>
-        <span class="block text-xs text-zinc-500 dark:text-zinc-400"
-          >{Math.round(f.kcal)} / 100 g</span
-        >
+        <span class="block text-xs text-zinc-500 dark:text-zinc-400">
+          {Math.round(f.kcal)} / 100 g
+        </span>
       </span>
     </button>
   </li>
@@ -142,12 +142,12 @@
 />
 {#if onphoto}
   <label class="btn-primary mt-3 cursor-pointer flex-row gap-2">
-    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8"
-      ><path
+    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path
         d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8"
         stroke-linejoin="round"
-      /></svg
-    >
+      />
+    </svg>
     Take a photo
     <input
       class="sr-only"

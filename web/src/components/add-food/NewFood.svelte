@@ -72,8 +72,8 @@
   <label>Brand (optional) <input maxlength="200" bind:value={custom.brand} /></label>
   <p class="text-sm font-medium">Per 100 g</p>
   <div class="grid grid-cols-2 gap-3">
-    <label
-      >Calories <input
+    <label>
+      Calories <input
         type="number"
         inputmode="decimal"
         min="0"
@@ -81,57 +81,53 @@
         step="any"
         required
         bind:value={custom.kcal}
-      /></label
-    >
-    <label
-      >Carbs (g) <input
+      />
+    </label>
+    <label>
+      Carbs (g) <input
         type="number"
         inputmode="decimal"
         min="0"
         max="100"
         step="any"
         bind:value={custom.carbs}
-      /></label
-    >
-    <label
-      >Protein (g) <input
+      />
+    </label>
+    <label>
+      Protein (g) <input
         type="number"
         inputmode="decimal"
         min="0"
         max="100"
         step="any"
         bind:value={custom.protein}
-      /></label
-    >
-    <label
-      >Fat (g) <input
+      />
+    </label>
+    <label>
+      Fat (g) <input
         type="number"
         inputmode="decimal"
         min="0"
         max="100"
         step="any"
         bind:value={custom.fat}
-      /></label
-    >
+      />
+    </label>
   </div>
   <div class="grid grid-cols-2 gap-3">
-    <label
-      >Serving (g) <input
+    <label>
+      Serving (g) <input
         type="number"
         inputmode="decimal"
         min="0"
         max="5000"
         step="any"
         bind:value={custom.serving_g}
-      /></label
-    >
-    <label
-      >Serving name <input
-        maxlength="50"
-        placeholder="1 slice"
-        bind:value={custom.serving_label}
-      /></label
-    >
+      />
+    </label>
+    <label>
+      Serving name <input maxlength="50" placeholder="1 slice" bind:value={custom.serving_label} />
+    </label>
   </div>
   <button class="btn-primary mt-auto" disabled={busy}>{busy ? 'Saving…' : 'Save food'}</button>
 </form>

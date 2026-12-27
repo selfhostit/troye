@@ -31,8 +31,10 @@
       class="rounded-lg py-1.5 text-center text-sm font-medium {view === v.id
         ? 'bg-white shadow-sm dark:bg-zinc-800'
         : 'text-zinc-500'}"
-      aria-current={view === v.id ? 'page' : undefined}>{v.label}</a
+      aria-current={view === v.id ? 'page' : undefined}
     >
+      {v.label}
+    </a>
   {/each}
 </nav>
 

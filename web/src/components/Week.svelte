@@ -60,9 +60,9 @@
         aria-label="Previous week"
         onclick={() => (day = addDays(week?.start ?? day, -7))}
       >
-        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"
-          ><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" /></svg
-        >
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </button>
       <span class="font-medium">{range}</span>
       <button
@@ -71,9 +71,9 @@
         disabled={!week || addDays(week.start, 7) > today}
         onclick={() => (day = addDays(week!.start, 7))}
       >
-        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2"
-          ><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" /></svg
-        >
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </button>
     </div>
 
@@ -138,8 +138,10 @@
                 text-anchor="middle"
                 class="text-[11px] {d.date === today
                   ? 'fill-zinc-900 font-semibold dark:fill-zinc-100'
-                  : 'fill-zinc-500 dark:fill-zinc-400'}">{weekday(d.date)}</text
+                  : 'fill-zinc-500 dark:fill-zinc-400'}"
               >
+                {weekday(d.date)}
+              </text>
             </g>
           {/each}
         </svg>
@@ -170,9 +172,9 @@
           <p class="text-sm text-zinc-500 dark:text-zinc-400">Within budget</p>
           <p class="text-2xl font-bold tabular-nums">
             {week.under_budget}
-            <span class="text-base font-normal text-zinc-500"
-              >{week.under_budget === 1 ? 'day' : 'days'}</span
-            >
+            <span class="text-base font-normal text-zinc-500">
+              {week.under_budget === 1 ? 'day' : 'days'}
+            </span>
           </p>
         </div>
         <div class="card">

@@ -59,8 +59,10 @@
       <button
         class="btn-primary self-start px-4 py-2 text-sm"
         disabled={busy}
-        onclick={() => plan(burn.tdee)}>Use {amount('kcal', advice.suggested)}</button
+        onclick={() => plan(burn.tdee)}
       >
+        Use {amount('kcal', advice.suggested)}
+      </button>
     {/if}
     {#if advice?.measured_tdee}
       <p class="text-zinc-600 dark:text-zinc-400">
@@ -68,8 +70,10 @@
         <button
           class="font-semibold text-brand-600 dark:text-brand-400"
           disabled={busy}
-          onclick={() => plan(0)}>Use the formula again</button
+          onclick={() => plan(0)}
         >
+          Use the formula again
+        </button>
       </p>
     {/if}
     {#if error}<p class="text-red-600 dark:text-red-400" role="alert">{error}</p>{/if}

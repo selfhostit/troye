@@ -67,19 +67,25 @@
         {#if !photos.analyser.online && !photos.analyser.set_up}
           <button
             class="shrink-0 text-sm font-semibold text-brand-600 dark:text-brand-400"
-            onclick={() => (setup = true)}>Set it up</button
+            onclick={() => (setup = true)}
           >
+            Set it up
+          </button>
         {:else if !photos.analyser.online && photos.analyser.can_wake}
           <button
             class="shrink-0 text-sm font-semibold text-brand-600 dark:text-brand-400"
             disabled={waking}
-            onclick={wake}>{photos.waking ? 'Wake again' : 'Wake PC'}</button
+            onclick={wake}
           >
+            {photos.waking ? 'Wake again' : 'Wake PC'}
+          </button>
         {:else if !photos.analyser.online}
           <button
             class="shrink-0 text-sm font-semibold text-brand-600 dark:text-brand-400"
-            onclick={() => (setup = true)}>Help</button
+            onclick={() => (setup = true)}
           >
+            Help
+          </button>
         {/if}
       </div>
     {/if}
@@ -93,9 +99,9 @@
           {elsewhere.length === 1 ? '1 photo' : `${elsewhere.length} photos`} from other days
           {elsewhere.length === 1 ? 'is' : 'are'} not in your diary yet
         </span>
-        <span class="shrink-0 font-semibold text-brand-600 dark:text-brand-400"
-          >{dayLabel(day, isoDay(new Date()))}</span
-        >
+        <span class="shrink-0 font-semibold text-brand-600 dark:text-brand-400">
+          {dayLabel(day, isoDay(new Date()))}
+        </span>
       </button>
     {/if}
     {#if error}<p class="px-4 pb-3 text-sm text-red-600 dark:text-red-400" role="alert">

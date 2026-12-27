@@ -95,8 +95,10 @@
       {/each}
       <button
         class="chip font-medium text-brand-600 dark:text-brand-400"
-        onclick={() => onsearch('')}>+ Something else</button
+        onclick={() => onsearch('')}
       >
+        + Something else
+      </button>
     </div>
   </div>
 
@@ -110,17 +112,17 @@
     </p>
   {:else if saving !== 'no'}
     <form class="flex items-end gap-2" onsubmit={saveFavorite}>
-      <label class="flex-1"
-        >Name the favorite
+      <label class="flex-1">
+        Name the favorite
         <!-- svelte-ignore a11y_autofocus -->
-        <input required maxlength="100" autofocus bind:value={favName} /></label
-      >
+        <input required maxlength="100" autofocus bind:value={favName} />
+      </label>
       <button class="btn-primary" disabled={saving === 'busy'}>Save</button>
     </form>
   {:else if items.length}
-    <button class="btn-secondary" onclick={() => (saving = 'naming')}
-      ><span class="text-amber-500" aria-hidden="true">★</span> Save as favorite</button
-    >
+    <button class="btn-secondary" onclick={() => (saving = 'naming')}>
+      <span class="text-amber-500" aria-hidden="true">★</span> Save as favorite
+    </button>
   {/if}
 
   <button class="btn-primary mt-auto" onclick={ondone}>Done</button>

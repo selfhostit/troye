@@ -183,9 +183,9 @@
             onclick={() => choose(f)}
           >
             <span class="min-w-0 truncate">{f.name}</span>
-            <span class="shrink-0 text-sm text-zinc-500 dark:text-zinc-400"
-              >{f.kcal} kcal/100 g</span
-            >
+            <span class="shrink-0 text-sm text-zinc-500 dark:text-zinc-400">
+              {f.kcal} kcal/100 g
+            </span>
           </button>
         </li>
       {:else}
@@ -201,9 +201,9 @@
               onclick={() => choose(a)}
             >
               <span class="min-w-0 truncate">{a.name}</span>
-              <span class="shrink-0 text-sm text-zinc-500 dark:text-zinc-400"
-                >{a.per100.kcal} kcal/100 g</span
-              >
+              <span class="shrink-0 text-sm text-zinc-500 dark:text-zinc-400">
+                {a.per100.kcal} kcal/100 g
+              </span>
             </button>
           </li>
         {/each}
@@ -225,8 +225,10 @@
           class:chosen={meal === m.id}
           role="radio"
           aria-checked={meal === m.id}
-          onclick={() => (meal = m.id)}>{m.label}</button
+          onclick={() => (meal = m.id)}
         >
+          {m.label}
+        </button>
       {/each}
     </div>
 
@@ -236,9 +238,9 @@
           <li class="card p-4">
             <div class="flex items-start justify-between gap-3">
               <button class="min-w-0 text-left" onclick={() => (picking = i)}>
-                <span class="block font-medium {r.food ? '' : 'text-rose-600 dark:text-rose-400'}"
-                  >{r.food ? r.food_name : 'Pick a food'}</span
-                >
+                <span class="block font-medium {r.food ? '' : 'text-rose-600 dark:text-rose-400'}">
+                  {r.food ? r.food_name : 'Pick a food'}
+                </span>
                 <span class="block text-sm text-zinc-500 dark:text-zinc-400">
                   Seen as “{r.name}”{sure(r.confidence) ? ` · ${sure(r.confidence)}` : ''}
                   · <span class="text-brand-600 dark:text-brand-400">change</span>
@@ -254,16 +256,20 @@
                   class="size-4"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" /></svg
+                  stroke-width="2"
                 >
+                  <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+                </svg>
               </button>
             </div>
             <div class="mt-3 flex items-center gap-2">
               <button
                 class="btn-secondary size-9 rounded-full p-0"
                 aria-label="Less of {r.food_name || r.name}"
-                onclick={() => step(i, -1)}>−</button
+                onclick={() => step(i, -1)}
               >
+                −
+              </button>
               <label class="flex-row items-baseline gap-1">
                 <span class="sr-only">Grams of {r.food_name || r.name}</span>
                 <input
@@ -279,19 +285,23 @@
               <button
                 class="btn-secondary size-9 rounded-full p-0"
                 aria-label="More of {r.food_name || r.name}"
-                onclick={() => step(i, 1)}>+</button
+                onclick={() => step(i, 1)}
               >
-              <span class="ml-auto font-semibold tabular-nums"
-                >{r.food ? `${itemTotals(r.per100, r.grams || 0).kcal} kcal` : '–'}</span
-              >
+                +
+              </button>
+              <span class="ml-auto font-semibold tabular-nums">
+                {r.food ? `${itemTotals(r.per100, r.grams || 0).kcal} kcal` : '–'}
+              </span>
             </div>
           </li>
         {/each}
       </ul>
       <button
         class="mt-2 mb-6 self-start text-sm font-semibold text-brand-600 dark:text-brand-400"
-        onclick={() => (picking = 'new')}>+ Add something it missed</button
+        onclick={() => (picking = 'new')}
       >
+        + Add something it missed
+      </button>
 
       {#if error}<p class="mt-3 text-sm text-red-600 dark:text-red-400" role="alert">
           {error}
@@ -330,10 +340,10 @@
           </p>
         </div>
       </div>
-      <label class="mt-4"
-        >Note for the analyser (optional)
-        <input maxlength="200" placeholder="Pasta with pesto, no cheese" bind:value={note} /></label
-      >
+      <label class="mt-4">
+        Note for the analyser (optional)
+        <input maxlength="200" placeholder="Pasta with pesto, no cheese" bind:value={note} />
+      </label>
       {#if error}<p class="mt-3 text-sm text-red-600 dark:text-red-400" role="alert">
           {error}
         </p>{/if}
@@ -341,15 +351,19 @@
         <button
           class="btn-secondary text-red-600 dark:text-red-400"
           disabled={busy}
-          onclick={remove}>Delete photo</button
+          onclick={remove}
         >
+          Delete photo
+        </button>
         <button
           class="btn-primary"
           disabled={busy ||
             current.status === 'analysing' ||
             (current.status !== 'failed' && note === current.note)}
-          onclick={retry}>{current.status === 'failed' ? 'Try again' : 'Save note'}</button
+          onclick={retry}
         >
+          {current.status === 'failed' ? 'Try again' : 'Save note'}
+        </button>
       </div>
     {/if}
   {/if}

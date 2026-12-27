@@ -85,9 +85,9 @@
           >
             <span class="min-w-0">
               <span class="block truncate">{e.name}</span>
-              {#if entryAmount(e)}<span class="text-sm text-zinc-500 dark:text-zinc-400"
-                  >{entryAmount(e)}</span
-                >{/if}
+              {#if entryAmount(e)}<span class="text-sm text-zinc-500 dark:text-zinc-400">
+                  {entryAmount(e)}
+                </span>{/if}
             </span>
             <span class="shrink-0 text-sm tabular-nums">{Math.round(e.kcal)}</span>
           </button>
@@ -107,14 +107,18 @@
     <button
       class="btn-secondary text-red-600 dark:text-red-400"
       disabled={busy}
-      onclick={() => remove(false)}>Delete photo, keep the food</button
+      onclick={() => remove(false)}
     >
+      Delete photo, keep the food
+    </button>
     {#if entries.length}
       <button
         class="btn-secondary text-red-600 dark:text-red-400"
         disabled={busy}
-        onclick={() => remove(true)}>Delete photo and its food</button
+        onclick={() => remove(true)}
       >
+        Delete photo and its food
+      </button>
     {/if}
   </div>
 </Sheet>

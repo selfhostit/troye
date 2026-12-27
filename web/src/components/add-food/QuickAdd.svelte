@@ -41,18 +41,18 @@
   <p class="text-sm text-zinc-600 dark:text-zinc-400">
     For when you just know the calories, like a slice of cake at a party.
   </p>
-  <label
-    >Calories <input
+  <label>
+    Calories <input
       type="number"
       inputmode="numeric"
       min="1"
       max="20000"
       required
       bind:value={quick.kcal}
-    /></label
-  >
+    />
+  </label>
   <label>What was it? (optional) <input maxlength="200" bind:value={quick.name} /></label>
-  <button class="btn-primary mt-auto" disabled={busy || !quick.kcal}
-    >{busy ? 'Adding…' : 'Add'}</button
-  >
+  <button class="btn-primary mt-auto" disabled={busy || !quick.kcal}>
+    {busy ? 'Adding…' : 'Add'}
+  </button>
 </form>

@@ -30,8 +30,10 @@
         class:chosen={chosen?.unit.one === u.one}
         role="radio"
         aria-checked={chosen?.unit.one === u.one}
-        onclick={() => use(u)}>{u.one}</button
+        onclick={() => use(u)}
       >
+        {u.one}
+      </button>
     {/each}
     <button
       type="button"
@@ -39,8 +41,10 @@
       class:chosen={!chosen}
       role="radio"
       aria-checked={!chosen}
-      onclick={() => (amount = '')}>grams</button
+      onclick={() => (amount = '')}
     >
+      grams
+    </button>
   </div>
 {/if}
 
@@ -69,9 +73,9 @@
   </label>
   <div class="flex flex-wrap gap-2">
     {#each [50, 100, 150, 200] as g (g)}
-      <button type="button" class="chip" class:chosen={grams === g} onclick={() => (grams = g)}
-        >{g} g</button
-      >
+      <button type="button" class="chip" class:chosen={grams === g} onclick={() => (grams = g)}>
+        {g} g
+      </button>
     {/each}
   </div>
 {/if}
